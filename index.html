@@ -59,6 +59,7 @@ nav button{flex:1;background:0;border:0;color:var(--m);padding:6px 0;font-size:1
 .op{font-size:15.5px;line-height:1.6;margin:0 0 12px}.tm{background:var(--c);border-radius:16px;padding:16px 16px 6px;margin:16px 0;border-left:4px solid var(--l)}
 .stp{animation:fi .35s ease}@keyframes fi{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 select{width:100%;background:var(--c);color:var(--t);border:1px solid var(--b);border-radius:14px;padding:13px;font:inherit;margin-top:8px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--t);border:1.5px solid var(--b);border-radius:12px;padding:12px;margin:8px 0;font:inherit;font-size:15px;line-height:1.45;cursor:pointer}.opt.on{border-color:var(--l);background:var(--c);font-weight:700}
 .pt{font-weight:800;margin:18px 0 4px;color:var(--l)}</style></head><body><div id="app"><main id="m"></main>
 <div id="lk"></div><div id="ob"></div><nav id="nav"></nav><div id="sheet"><div id="sh"></div></div></div>
 <script src="conteudo.js"></script>
@@ -105,7 +106,7 @@ return `<div class="top"><span class="brand"><img src="logo.png" width="28" heig
 <div class="hi"><h1>${D.name?'Olá, '+esc(D.name)+'!':'Olá!'}</h1><button class="sos" data-a="sos">${I(P.shield,16)} SOS</button></div><p class="m" style="margin:2px 0 12px">Continue firme na sua jornada.</p>
 <div class="blk" data-a="tab" data-v="trilha"><div><b>Dia ${String(d).padStart(2,'0')} de 168</b><h2>Semana ${w} ›</h2></div><svg width="56" height="56" viewBox="0 0 56 56" style="transform:rotate(-90deg)"><circle cx="28" cy="28" r="23" fill="none" stroke="#3a3a3d" stroke-width="6"/><circle cx="28" cy="28" r="23" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="${144.5*(1-prog()/168)}"/></svg></div>
 <h3>Seu progresso</h3><div class="row"><div class="stat">${I(P.flame)}<small>Sequência atual</small><b>${st.cur} dia${st.cur==1?'':'s'}</b></div><div class="stat">${I(P.trophy)}<small>Melhor sequência</small><b>${st.best} dia${st.best==1?'':'s'}</b></div></div>
-<div class="card hero" data-a="tab" data-v="dev"><div><small>Ensinamento do dia</small><h3>${DEV[d]?DEV[d].t:dflt.t}</h3></div><span class="pl">${I(P.play,18)}</span></div>
+<div class="card hero" data-a="tab" data-v="dev"><div><small>Ensinamento do dia</small><h3>${(DEV[d]&&DEV[d].t)||dflt.t}</h3></div><span class="pl">${I(P.play,18)}</span></div>
 ${avis(d)}
 <div class="card"><small>Versículo da semana</small><p class="vs">${v[0]}</p><b class="lime">${v[1]}</b></div>
 ${due?`<div class="card"><b>📨 Hora de enviar seu relatório</b><p class="m">Compartilhe seu progresso com ${esc(D.dn||'seu discipulador')}.</p><button class="btn" data-a="rel">Enviar relatório</button></div>`:''}
@@ -134,14 +135,23 @@ function dev(){const d=devDay||(devDay=dia()),x=DEV[d]||dflt,v=VS[Math.ceil(d/7)
 const au=x.au&&!AU.err,tx=x.tx?x.tx.split('\n\n').map(p=>`<p style="font-size:${D.fs}px;line-height:1.55">${p}</p>`).join(''):'';
 return `<div class="dh"><div class="top" style="color:#fff"><button class="ib" data-a="tab" data-v="hoje" style="color:#fff">${I(P.back)}</button><b>Devocional</b><button class="ib" data-a="fs" style="color:#fff;font-weight:800">Aa</button></div><b style="color:#fff">Dia ${d} · ${TEMAS[Math.ceil(d/7)-1]}</b></div>
 <div class="sh2">${au?`<div class="blk" style="display:block"><small style="color:#ccc">Áudio do dia${pd.ou?' · ✔ ouvido':''}</small><div class="row" style="align-items:center;margin:8px 0 0"><button class="ib2 bk" id="apb" style="background:#fff;color:#000" data-a="ap" aria-label="Ouvir ou pausar">${AU.paused?I(P.play,24):'❚❚'}</button><div style="flex:1"><input type="range" id="sk" min="0" max="${AU.duration||0}" value="${AU.currentTime||0}" step="1" style="margin:0;padding:0;border:0;background:0"><small id="tt" style="color:#ccc">${fmt(Math.floor(AU.currentTime||0))} / ${fmt(Math.floor(AU.duration||0))}</small></div><button class="chip" data-a="asp">${ps}x</button></div></div>`:x.au?`<div class="card m"><b>Áudio indisponível agora.</b><br>${AU.msg||'Verificando o arquivo...'}<br><a data-a="rtry">Tentar de novo</a>${x.tx?' · <a data-a="spk">Ouvir com a voz do celular</a>':''}</div>`:''}
-<h2>${x.t}</h2>${x.lit?`<small>📖 Leitura: ${x.lit}</small>`:''}
+<h2>${x.t||dflt.t}</h2>${x.lit?`<small>📖 Leitura: ${x.lit}</small>`:''}
 ${x.pn?`<div class="bar"><b>🧠 Pense nisto</b><p class="m">${x.pn}</p></div>`:`<p class="qv">“${v[0]}”<br><small>${v[1]}</small></p>`}
-${x.at?`<h3>Atividades</h3>${x.at.map((a,i)=>`<label class="ck"><input type="checkbox" data-c="${i}" ${(pd.c||[])[i]?'checked':''}><span>${a}</span></label>`).join('')}`:''}
-${x.q?`<h3>Perguntas</h3>${x.q.map((q,i)=>`<b style="font-size:15px">${q}</b><textarea data-q="${i}" placeholder="Sua resposta (fica só no seu aparelho)">${esc((pd.r||[])[i]||'')}</textarea>`).join('')}`:''}
+${pratica(x,pd)}
 ${x.ds?`<div class="bar"><b>★ Desafio do dia</b><p class="m">${x.ds}</p></div>`:''}${x.or?`<div class="bar"><b>🙏 Oração</b><p class="m">${x.or}</p></div>`:''}
 ${tx?(x.au?`<details><summary>Ler o texto do áudio</summary>${tx}</details>`:tx):''}
 ${pd.ok?'<div class="card"><b style="color:var(--g)">✔ Dia concluído</b></div>':`<div class="card"><small>Só conclua depois de ouvir o áudio e fazer os exercícios. Você só avança para o próximo ensinamento se concluir este dia. Se não concluir, amanhã você receberá este mesmo ensinamento.</small></div><button class="btn" data-a="cd">Concluir o dia ${d}</button>`}
 <div class="row" style="justify-content:center;align-items:center;gap:16px"><button class="ib2" data-a="dp" aria-label="Dia anterior" ${d<=1?'disabled':''}>${I(P.back)}</button><button class="chip" data-a="fav">${D.fav[d]?'♥':'♡'} Favoritar</button><button class="chip" data-a="share">Compartilhar</button><button class="ib2" data-a="dn" aria-label="Próximo dia" ${d>=dia()?'disabled':''}>${I(P.chev)}</button></div>${d>=dia()&&d<168?`<p class="m" style="text-align:center">${pd.ok?'O próximo ensinamento será liberado amanhã.':'O próximo ensinamento será liberado depois que você concluir este dia.'}</p>`:''}</div>`}
+function pratica(x,pd){
+if(x.rf)return `<div class="card"><b>Reflexões da semana</b><p class="m">No sétimo dia não há exercícios. Leia com calma e reflita sobre a semana.</p>${x.rf.map(r=>`<div class="bar" style="margin:10px 0"><p class="m" style="margin:0">${r}</p></div>`).join('')}</div>`;
+if(!(x.pq||x.ex||x.lb||x.vm))return '';
+const L=a=>a.map((q,i)=>`<div class="step"><span class="num">${i+1}</span><div style="font-size:15px;line-height:1.45">${q}</div></div>`).join('');
+const fb=k=>pd[k]?`<button class="btn" style="background:var(--g)" data-a="xf" data-v="${k}">✔ Feito</button>`:`<button class="btn" data-a="xf" data-v="${k}">Marcar como feito</button>`;
+return `<h3>Coloque em prática</h3><p class="m" style="margin:0 0 4px">Faça estas atividades depois de ouvir o áudio.</p>
+${x.pq?`<div class="card"><small>1 · Pergunta no aplicativo</small><p style="font-weight:700;font-size:16px;line-height:1.4;margin:6px 0">${x.pq.p}</p>${x.pq.o.map((o,i)=>`<button class="opt ${pd.a===i?'on':''}" data-a="pa" data-v="${i}">${o}</button>`).join('')}${pd.a!==undefined?'<small>Resposta salva neste aparelho. Você pode mudar quando quiser.</small>':''}</div>`:''}
+${x.ex?`<div class="card"><small>2 · Exercício no caderno</small><h3 style="margin:4px 0 6px">${x.ex.t}</h3><p class="m">Pegue o seu caderno e escreva, com sinceridade e sem se preocupar com julgamentos:</p>${L(x.ex.q)}<p class="m">Escreva pelo menos cinco linhas. Este registro é pessoal e não precisa ser compartilhado com ninguém.</p>${fb('xe')}</div>`:''}
+${x.lb?`<div class="card"><small>3 · Leitura na Bíblia física</small><h3 style="margin:4px 0 6px">Leia ${x.lb.l}</h3><p class="m">Depois, reflita e responda no caderno:</p>${L(x.lb.q)}${fb('lb')}</div>`:''}
+${x.vm?`<div class="card" style="text-align:center"><small>4 · Versículo para memorizar</small><p class="qv" style="margin:8px 0">“${x.vm.t}”<br><small>${x.vm.r}</small></p></div>`:''}`}
 function decl(){const t=today(),ok=(D.dc||{})[t],n=Object.keys(D.dc||{}).length;
 return `<div class="top">${bk('oracao')}<b>Declaração de Liberdade</b><span style="width:30px"></span></div><p class="m">Leia em voz alta, todos os dias, com sinceridade.</p>
 <div class="card"><p class="op" style="font-size:17px"><b>Com uma boa consciência, declaro em alta voz:</b></p>${DECL.map(p=>`<p class="op" style="font-size:17px">${p}</p>`).join('')}</div>
@@ -199,7 +209,7 @@ case'cm':cm+=+v;render();break;case'ph':$('#pf').click();break;
 case'rel':rel();break;case'rf':D.freq=+v;save();rel();break;
 case'gen':{const n=D.freq||7,a=add(t,-(n-1)),st=stats(),L=[],f=k=>k.slice(8)+'/'+k.slice(5,7);let vi=0,re=0,bl=0,pm=0;
 for(let i=0;i<n;i++){const k=add(a,i);if(k<D.start)continue;const e=D.e[k];if(!e)bl++;else if(e.s=='v')vi++;else re++;pm+=D.pr[k]||0;if(e&&e.n&&$('#qn').checked)L.push('- '+f(k)+': '+e.n)}
-const dv=Object.entries(D.pd||{}).filter(x=>x[1].ok&&x[1].dt>=a&&x[1].dt<=t);if($('#qn').checked)dv.forEach(x=>{const qs=(DEV[x[0]]||{}).q||[];(x[1].r||[]).forEach((r,i)=>{if(r)L.push('- Dia '+x[0]+' – '+qs[i]+': '+r)})});const q=[['O que foi bom','#q1'],['Maior gatilho','#q2'],['Preciso de ajuda com','#q3']].map(x=>[x[0],$(x[1]).value.trim()]).filter(x=>x[1]).map(x=>x[0]+': '+x[1]);
+const dv=Object.entries(D.pd||{}).filter(x=>x[1].ok&&x[1].dt>=a&&x[1].dt<=t);if($('#qn').checked)dv.forEach(x=>{const pq=(DEV[x[0]]||{}).pq,a=x[1].a;if(pq&&a!==undefined&&pq.o[a])L.push('- Dia '+x[0]+' – '+pq.p+' '+pq.o[a])});const q=[['O que foi bom','#q1'],['Maior gatilho','#q2'],['Preciso de ajuda com','#q3']].map(x=>[x[0],$(x[1]).value.trim()]).filter(x=>x[1]).map(x=>x[0]+': '+x[1]);
 RT=`Relatório ${n==7?'semanal':'quinzenal'} – Trilha Coração Branco\nPeríodo: ${f(a<D.start?D.start:a)} a ${f(t)}\n✔ Vitórias: ${vi}\n✖ Recaídas: ${re}\nDias sem registro: ${bl}\n🔥 Sequência atual: ${st.cur} dia(s)\n🙏 Oração: ${pm} min\n📖 Devocionais concluídos: ${dv.length}\n🗣 Declarações de liberdade: ${Object.keys(D.dc||{}).filter(k=>k>=a&&k<=t).length}`+(L.length?'\n\nNotas e respostas:\n'+L.join('\n'):'')+(q.length?'\n\n'+q.join('\n'):'');
 sheet(`<h3>Revise a mensagem</h3><small>Você pode editar antes de enviar.</small><textarea id="rt" style="min-height:240px">${esc(RT)}</textarea><button class="btn" style="margin-top:8px" data-a="rw">Enviar pelo WhatsApp</button><button class="btn g" style="margin-top:8px" data-a="rs">Compartilhar</button><button class="btn g" style="margin-top:8px" data-a="rc">Copiar</button><button class="btn g" style="margin-top:8px" data-a="close">Fechar</button>`)}break;
 case'rw':{const x=D.contact.replace(/\D/g,''),y=x.length<=11?'55'+x:x;D.lastRep=t;save();window.open('https://wa.me/'+(x?y:'')+'?text='+encodeURIComponent($('#rt').value),'_blank')}break;
@@ -210,8 +220,11 @@ case'ent':{const e=D.e[v],ok=e.s=='v';sheet(`<h3>${v.slice(8)}/${v.slice(5,7)}/$
 case'rtry':lAu(devDay);render();break;
 case'ap':if(AU.paused)AU.play().catch(()=>{});else AU.pause();break;
 case'asp':D.sp=D.sp==1?1.25:D.sp==1.25?1.5:1;AU.playbackRate=D.sp;save();render();break;
-case'cd':sheet(`<h3>Concluir o dia ${devDay}?</h3><p class="m">Confirme que você ouviu o áudio e fez os exercícios. Ao concluir, o próximo ensinamento será liberado amanhã.</p><button class="btn" data-a="cd2">Sim, concluir</button><button class="btn g" style="margin-top:8px" data-a="close">Ainda não</button>`);break;
+case'cd':{const x=DEV[devDay]||{},pd=(D.pd||{})[devDay]||{},f=[];if(x.au&&!pd.ou)f.push('ouvir o áudio');if(x.pq&&pd.a===undefined)f.push('responder a pergunta do aplicativo');if(x.ex&&!pd.xe)f.push('fazer o exercício no caderno');if(x.lb&&!pd.lb)f.push('fazer a leitura na Bíblia');
+sheet(`<h3>Concluir o dia ${devDay}?</h3>${f.length?`<p class="m" style="color:var(--l)">Ainda falta: ${f.join(', ')}.</p>`:''}<p class="m">Confirme que você ouviu o áudio e fez os exercícios. Ao concluir, o próximo ensinamento será liberado amanhã.</p><button class="btn" data-a="cd2">Sim, concluir</button><button class="btn g" style="margin-top:8px" data-a="close">Ainda não</button>`)}break;
 case'cd2':{const p=pdd();p.ok=1;p.dt=t;if(devDay==prog()+1){D.pg=devDay;D.pgd=t}save();render();sheet(`<h3>Dia ${devDay} concluído 🙌</h3><p class="m">${devDay>=168?'Você chegou ao fim da jornada. Parabéns!':'O próximo ensinamento será liberado amanhã.'} Agora registre, na tela Hoje, como foi o seu dia.</p><button class="btn" data-a="close">Continuar</button>`)}break;
+case'pa':{const p=pdd();p.a=+v;save();render()}break;
+case'xf':{const p=pdd();p[v]=!p[v];save();render()}break;
 case'late':late();break;
 case'lr':{const[k,r]=v.split('|');if(k&&k<t&&k>=D.start&&!D.e[k]){D.e[k]={s:r,n:''};save();render();late()}}break;
 case'dcl':(D.dc=D.dc||{})[t]=1;save();render();break;
@@ -220,7 +233,7 @@ case'min':T.m=+v;T.left=T.m*60;render();break;case'play':play();break;case'pause
 case'orar':closeS();tab='oracao';render();break;case'goperfil':closeS();tab='cfg';render();break;
 case'dp':devDay=Math.max(1,devDay-1);render();break;case'dn':devDay=Math.min(dia(),devDay+1);render();break;
 case'fs':D.fs=D.fs>=23?16:D.fs+2;save();render();break;case'fav':D.fav[devDay]=!D.fav[devDay];save();render();break;
-case'share':{const x=DEV[devDay]||dflt,m=x.t+' – Trilha Coração Branco';try{navigator.share?await navigator.share({title:m,text:m+'\n'+x.tx}):alert('Compartilhamento não disponível.')}catch(_){}}break;
+case'share':{const x=DEV[devDay]||dflt,m=(x.t||dflt.t)+' – Trilha Coração Branco';try{navigator.share?await navigator.share({title:m,text:m+'\n'+(x.tx||'')}):alert('Compartilhamento não disponível.')}catch(_){}}break;
 case'spk':if(spk){speechSynthesis.cancel();spk=false}else{const x=DEV[devDay]||dflt,u=new SpeechSynthesisUtterance(x.t+'. '+x.tx);u.lang='pt-BR';u.onend=()=>{spk=false;render()};speechSynthesis.speak(u);spk=true}render();break;
 case'filt':filt=v;render();break;
 case'sct':D.name=$('#nm').value.trim();D.dn=$('#dn').value.trim();D.contact=$('#ct').value.trim();save();alert('Contato salvo.');break;
