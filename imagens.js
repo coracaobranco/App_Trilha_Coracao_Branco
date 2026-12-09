@@ -2,7 +2,7 @@
 window.IMAGENS={
 1:"LINK DA IMAGEM DO DIA",
 2:"LINK DA IMAGEM DO DIA",
-3:"LINK DA IMAGEM DO DIA",
+3:"https://github.com/coracaobranco/App_Trilha_Coracao_Branco/blob/main/img/banner.png?raw=true",
 4:"LINK DA IMAGEM DO DIA",
 5:"LINK DA IMAGEM DO DIA",
 6:"LINK DA IMAGEM DO DIA",
