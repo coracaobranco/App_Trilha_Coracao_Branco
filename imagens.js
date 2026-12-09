@@ -1,7 +1,7 @@
 /* Links das imagens de cada dia. Troque LINK DA IMAGEM DO DIA pelo link ou pelo nome do arquivo na pasta img/ */
 window.IMAGENS={
 1:"LINK DA IMAGEM DO DIA",
-2:"LINK DA IMAGEM DO DIA",
+2:"https://github.com/coracaobranco/App_Trilha_Coracao_Branco/blob/main/img/Frame_salvo_de_Video_intro_5f3f58cb.jpg?raw=true",
 3:"https://github.com/coracaobranco/App_Trilha_Coracao_Branco/blob/main/img/banner.png?raw=true",
 4:"LINK DA IMAGEM DO DIA",
 5:"LINK DA IMAGEM DO DIA",
