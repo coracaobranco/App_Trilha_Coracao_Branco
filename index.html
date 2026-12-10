@@ -24,7 +24,7 @@ a{color:var(--l);cursor:pointer}.lime{color:var(--l)}
 .stat{flex:1;background:var(--c);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px}.stat b{font-size:18px}
 .card{background:var(--c);border-radius:16px;padding:15px;margin:12px 0}.card.rw{display:flex;align-items:center;gap:12px}
 .vs{font-size:18px;line-height:1.4;margin:6px 0}
-.hero{background:linear-gradient(#0004,#000c),url(img/banner.jpg) center/cover,linear-gradient(135deg,#2b2b2e,#7a1414);color:#fff;min-height:112px;display:flex;justify-content:space-between;align-items:flex-end}.hero small{color:#ddd}.hero h3{margin:2px 0 0;font-size:20px}
+.hero{background:linear-gradient(#0004,#000c),url(img/banner.png) center/cover,linear-gradient(135deg,#2b2b2e,#7a1414);color:#fff;min-height:112px;display:flex;justify-content:space-between;align-items:flex-end}.hero small{color:#ddd}.hero h3{margin:2px 0 0;font-size:20px}
 .pl{width:40px;height:40px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;flex:none}
 .btn{border:0;border-radius:14px;padding:16px;font-weight:800;font-size:15px;color:#fff;background:#0B0B0C;width:100%;cursor:pointer}
 .btn.r{background:var(--l)}.btn.g{background:var(--c);color:var(--t)}.btn.o{background:0;border:1.5px solid var(--b);color:var(--t)}.btn.w{background:#fff;color:#0B0B0C}.btn small{color:#fff;opacity:.85;font-weight:400}.btn:disabled{opacity:.4}
@@ -35,7 +35,7 @@ nav{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-top:1p
 nav button{flex:1;background:0;border:0;color:var(--m);padding:6px 0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}nav .on{color:var(--l);font-weight:700}
 .tr{display:flex;gap:14px;padding-bottom:20px;position:relative}.tr:before{content:'';position:absolute;left:17px;top:38px;bottom:0;width:2px;background:#3a3a3d}.tr:last-child:before{display:none}
 .nd{width:36px;height:36px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;border:3px solid #fff;background:#4a4a4d;color:#fff}.nd.d{background:var(--g)}.nd.c{background:var(--l)}
-.dh{margin:calc(-14px - env(safe-area-inset-top)) -18px 0;padding:calc(14px + env(safe-area-inset-top)) 18px 46px;background:linear-gradient(#0003,#000d),url(img/banner.jpg) center/cover,linear-gradient(135deg,#2b2b2e,#7a1414)}
+.dh{margin:calc(-14px - env(safe-area-inset-top)) -18px 0;padding:calc(14px + env(safe-area-inset-top)) 18px 46px;background:linear-gradient(#0003,#000d),url(img/banner.png) center/cover,linear-gradient(135deg,#2b2b2e,#7a1414)}
 .sh2{background:var(--bg);margin-top:-26px;border-radius:24px 24px 0 0;padding:6px 2px;position:relative}
 .qv{font-style:italic;font-weight:700;font-size:19px;text-align:center;line-height:1.35}.bar{border-left:3px solid var(--l);padding-left:12px;margin:16px 0}
 .ib2{width:48px;height:48px;border-radius:50%;border:0;background:var(--c);color:var(--t);display:flex;align-items:center;justify-content:center;font-weight:800}.ib2.bk{background:#0B0B0C;color:#fff;width:60px;height:60px}
@@ -72,7 +72,7 @@ const DECL=["Estou abrindo mão da prática prejudicial da idolatria sexual em m
 const TEMAS=["Compromisso Verdadeiro","Conhecendo o Inimigo","Identidade em Cristo","Guardando os Olhos e o Coração","A Raiz da Vergonha","Vulnerabilidade e Confissão","Renovando a Mente","Domínio Próprio como Fruto do Espírito","Reconstruindo Limites","Vitória Contra o Pecado","Aliados e Comunidade","Gatilhos Digitais","Pureza nos Relacionamentos","Perdão e Graça","Hábitos que Sustentam","Enfrentando a Solidão","Propósito além da Luta","Perseverança","Restaurando a Confiança","Alegria e Gratidão","Prevenindo Recaídas","Servindo aos Outros","Firmes até o Fim","Nova Identidade e Propósito"];
 const DEV=window.CONTEUDO||{};
 const dflt={t:"Reflexão do dia",tx:"O devocional deste dia ainda não foi escrito. Medite no versículo acima, ore com sinceridade e registre como foi o seu dia.",or:"Senhor, guia os meus passos hoje e fortalece a minha decisão. Amém.",ds:"Pense em uma atitude prática que sustente a sua decisão hoje."};
-const bg=d=>{const i=(window.IMAGENS||{})[d];if(!i||i==='LINK DA IMAGEM DO DIA')return'';const u=/^(https?:|data:|\/)/.test(i)?i:'img/'+i;return `style="background-image:linear-gradient(#0004,#000c),url('${u}'),linear-gradient(135deg,#2b2b2e,#7a1414);background-position:center;background-size:cover"`};
+const bg=d=>{const i=(window.IMAGENS||{})[Math.ceil(d/7)];if(!i||i.indexOf('LINK')===0)return'';const u=/^(https?:|data:|\/)/.test(i)?i:'img/'+i;return `style="background-image:linear-gradient(#0004,#000c),url('${u}'),linear-gradient(135deg,#2b2b2e,#7a1414);background-position:center;background-size:cover"`};
 let D=Object.assign({start:null,e:{},contact:'',pin:'',pr:{},fav:{},fs:17},JSON.parse(localStorage.getItem(K)||'{}'));
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
 if(D.pg===undefined){let n=0;while(D.pd&&D.pd[n+1]&&D.pd[n+1].ok)n++;D.pg=n;D.pgd=n?(D.pd[n].dt||''):''}
