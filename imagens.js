@@ -2,7 +2,7 @@
    Troque LINK DA IMAGEM DA SEMANA pelo link ou pelo nome do arquivo na pasta img/
    Exemplo: 2:"semana02.jpg", */
 window.IMAGENS={
-1:"banner.png",
+1:"https://github.com/coracaobranco/App_Trilha_Coracao_Branco/blob/main/img/banner.png?raw=true",
 2:"LINK DA IMAGEM DA SEMANA",
 3:"LINK DA IMAGEM DA SEMANA",
 4:"LINK DA IMAGEM DA SEMANA",
